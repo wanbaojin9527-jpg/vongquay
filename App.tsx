@@ -45,7 +45,36 @@ const App: React.FC = () => {
     setWinningPrize(null);
     setAiMessage('');
 
-    const prizeIndex = Math.floor(Math.random() * PRIZES.length);
+    // TỶ LỆ TRÚNG THEO PRODUCT_DATA
+// 0 → Nồi chiên
+// 1 → Chúc bạn may mắn (đã tắt)
+// 2 → Xe đạp
+// 3 → Máy xay
+// 4 → Máy hút bụi
+// 5 → Xe ô tô điện
+
+const weights = [
+  20, // Nồi chiên
+  0,  // Chúc bạn may mắn ❌ 0%
+  20, // Xe đạp
+  20, // Máy xay
+  20, // Máy hút bụi
+  20  // Xe ô tô điện
+];
+
+const total = weights.reduce((a, b) => a + b, 0);
+let rand = Math.random() * total;
+
+let prizeIndex = 0;
+
+for (let i = 0; i < weights.length; i++) {
+  rand -= weights[i];
+  if (rand <= 0) {
+    prizeIndex = i;
+    break;
+  }
+}
+
     const selectedPrize = PRIZES[prizeIndex];
 
     const segmentAngle = 360 / PRIZES.length;
